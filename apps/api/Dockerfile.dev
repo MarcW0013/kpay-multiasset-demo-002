@@ -1,16 +1,7 @@
-FROM node:20.17.1-alpine3.20
-
+FROM node:20-alpine
 WORKDIR /app
-
-# Install OpenSSL and build essentials for Prisma
 RUN apk add --no-cache openssl openssl-dev python3 make g++
-
-COPY apps/api/package*.json ./
-
 RUN npm install
-
-COPY apps/api .
-
+COPY . .
 EXPOSE 8080
-
-CMD ["npm", "run", "dev"]
+CMD ["npm","run","dev"]
