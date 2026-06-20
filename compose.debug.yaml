@@ -1,0 +1,6 @@
+services:
+  kpaymultiassetdemo:
+    image: kpaymultiassetdemo
+    build:
+      context: .
+      dockerfile: ./Dockerfile

@@ -1,0 +1,53 @@
+# Ports
+WEB_PORT=3000
+API_PORT=8080
+POSTGRES_PORT=5432
+
+# Postgres
+POSTGRES_USER=kpay
+POSTGRES_PASSWORD=kpay
+POSTGRES_DB=kpay
+
+# Prisma
+DATABASE_URL=postgresql://kpay:kpay@db:5432/kpay
+
+# App
+NODE_ENV=development
+API_BASE_URL=http://localhost:8080
+
+# --- Kaspa REST providers ---
+# Provider switching is controlled in the Web UI (Public ↔ NOWNodes).
+
+# NOWNodes (recommended for mainnet demos)
+KASPA_NOWNODES_API_KEY=change_me
+KASPA_MAINNET_REST_URL_NOWNODES=https://kas.nownodes.io
+# Optional: if you have a testnet REST gateway on NOWNodes
+KASPA_TESTNET_REST_URL_NOWNODES=
+
+# Public/custom REST gateway (set these to whatever endpoints you use)
+# If blank, the status panel will show "Not configured".
+KASPA_MAINNET_REST_URL_PUBLIC=
+KASPA_TESTNET_REST_URL_PUBLIC=http://localhost:8000
+
+# Confirmations / acceptance thresholds
+KASPA_CONFIRMATIONS=10
+
+# --- Token / Stablecoin indexer (optional) ---
+# If you set these, token/stablecoin invoices will be detected via the indexer.
+# Expected endpoint: GET {BASE}/transfers?address=...&token=...
+# Optional health endpoint: GET {BASE}/health
+TOKEN_INDEXER_MAINNET_URL=
+TOKEN_INDEXER_TESTNET_URL=
+TOKEN_INDEXER_API_KEY=
+
+# --- Demo mock fallback (recommended ON as safety net) ---
+KASPA_MOCK_FALLBACK=true
+KASPA_MOCK_SEEN_SECONDS=8
+KASPA_MOCK_CONFIRMED_SECONDS=20
+
+TOKEN_MOCK_FALLBACK=true
+TOKEN_MOCK_SEEN_SECONDS=10
+TOKEN_MOCK_CONFIRMED_SECONDS=25
+
+# Status panel ping timeout
+KASPA_STATUS_TIMEOUT_MS=3000

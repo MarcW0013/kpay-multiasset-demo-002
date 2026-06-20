@@ -1,0 +1,22 @@
+FROM node:20
+
+WORKDIR /app
+
+# Install build dependencies
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    python3 \
+    make \
+    g++ \
+    libssl1.1 \
+    ca-certificates \
+    && rm -rf /var/lib/apt/lists/*
+
+COPY apps/api/package*.json ./
+
+RUN npm install --force
+
+COPY apps/api .
+
+EXPOSE 8080
+
+CMD ["npm", "run", "dev"]

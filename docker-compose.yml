@@ -1,0 +1,34 @@
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-kpay}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-kpay}
+      POSTGRES_DB: ${POSTGRES_DB:-kpay}
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - dbdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-kpay} -d ${POSTGRES_DB:-kpay}"]
+      interval: 2s
+      timeout: 2s
+      retries: 30
+
+  api:
+    build:
+      context: ./apps/api
+      dockerfile: Dockerfile.dev
+    # additional api settings
+
+  web:
+    build:
+      context: ./apps/web
+      dockerfile: Dockerfile.dev
+    # additional web settings
+
+
+volumes:
+  dbdata:
+  api_node_modules:
+  web_node_modules:

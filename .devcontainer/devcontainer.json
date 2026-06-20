@@ -1,0 +1,19 @@
+{
+  "name": "KPay Multi-Asset Demo (Compose)",
+  "dockerComposeFile": [
+    "../docker-compose.yml"
+  ],
+  "service": "web",
+  "shutdownAction": "stopCompose",
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "Prisma.prisma",
+        "dbaeumer.vscode-eslint",
+        "esbenp.prettier-vscode"
+      ]
+    }
+  },
+  "postCreateCommand": "cp -n .env.example .env || true",
+  "forwardPorts": [3000, 8080, 5432]
+}
